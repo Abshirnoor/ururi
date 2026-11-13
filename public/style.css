@@ -1,7 +1,7 @@
 /* URURI: plain and easy. White pages, readable system font, one blue accent. */
 :root {
   --text: #1d2939; --soft: #475467; --faint: #667085; --line: #e4e7ec; --bg: #ffffff; --panel: #f9fafb;
-  --blue: #2563eb; --blue-dark: #1e40af; --blue-soft: #dbeafe;
+  --blue: #0291dc; --blue-btn: #027bbb; --blue-dark: #075a8c; --blue-soft: #e0f2fe; /* --blue is the blue of the logo; --blue-btn is a little deeper so white button text stays readable */
   --bad: #b42318; --bad-soft: #fee4e2; --warn: #b54708; --warn-soft: #ffead5; --good: #16794c; --good-soft: #d1fadf; --info-soft: #eef0f3;
 }
 * { box-sizing: border-box; }
@@ -12,8 +12,8 @@ h1, h2, h3, p { margin: 0; }
 .loading { padding: 40px; color: var(--faint); }
 
 /* Buttons and form controls */
-.btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--blue); background: var(--blue); color: #fff; cursor: pointer; text-decoration: none; white-space: nowrap; }
-.btn:hover { background: #1d4ed8; }
+.btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--blue-btn); background: var(--blue-btn); color: #fff; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn:hover { background: #026fa8; }
 .btn.plain { background: var(--card); color: var(--text); border-color: var(--line2); }
 .btn.plain:hover { background: var(--panel); }
 .btn.danger { background: var(--card); color: var(--bad); border-color: #f3b5ae; }
@@ -218,16 +218,16 @@ dialog .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .btn.big { padding: 11px 20px; font-size: 16px; }
 .tform { display: flex; gap: 8px; }
 .tform input { padding: 11px 14px; font-size: 16px; }
-.tstep > .tform { max-width: 520px; margin: 0 auto; box-shadow: 0 8px 30px rgba(37, 99, 235, .12); border-radius: 8px; }
+.tstep > .tform { max-width: 520px; margin: 0 auto; box-shadow: 0 8px 30px rgba(2, 145, 220, .12); border-radius: 8px; }
 .tstep > .btn.big { margin-top: 22px; }
 .tdone { display: inline-block; background: var(--good-soft); color: var(--good); padding: 12px 18px; border-radius: 8px; font-size: 16px; }
 .tdone + .btn { display: flex; margin: 22px auto 0; width: max-content; }
-.tpanel { max-width: 440px; margin: 0 auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 8px 30px rgba(37, 99, 235, .12); }
+.tpanel { max-width: 440px; margin: 0 auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 8px 30px rgba(2, 145, 220, .12); }
 .tpanel-h { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--soft); }
 .tboard { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: left; }
 .tboard .col { min-height: 150px; }
 .tnote { color: var(--faint); font-size: 14px; margin-top: 16px; }
-.tmail { display: inline-flex; gap: 12px; align-items: center; text-align: left; margin-top: 18px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); box-shadow: 0 8px 30px rgba(37, 99, 235, .14); font-size: 14px; color: var(--soft); }
+.tmail { display: inline-flex; gap: 12px; align-items: center; text-align: left; margin-top: 18px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); box-shadow: 0 8px 30px rgba(2, 145, 220, .14); font-size: 14px; color: var(--soft); }
 .tmail svg { color: var(--blue); flex: none; }
 .tmail b { color: var(--text); }
 .tmail + .btn { display: flex; margin: 22px auto 0; width: max-content; }
@@ -257,7 +257,7 @@ dialog[open] { animation: pop .2s ease both; }
 .auth { animation: rise .4s ease both; }
 .btn, .card, .task, .tpl, .side nav a { transition: background .15s, border-color .15s, box-shadow .15s, transform .15s; }
 .card:hover, .tpl:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(16, 24, 40, .08); }
-.btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37, 99, 235, .22); }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(2, 145, 220, .22); }
 .btn.plain:hover, .btn.danger:hover { box-shadow: 0 3px 10px rgba(16, 24, 40, .1); }
 .btn:active { transform: translateY(0) scale(.97); box-shadow: none; }
 .btn svg { transition: transform .2s; }
@@ -355,7 +355,7 @@ input, select, textarea { padding: 10px 12px; border-radius: 8px; }
 .search input { margin: 0; padding: 12px 14px 12px 44px; font-size: 16px; }
 .seg { margin-left: auto; display: flex; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 4px; }
 .seg button { display: flex; align-items: center; gap: 7px; font: inherit; font-weight: 600; border: 0; background: none; padding: 8px 14px; border-radius: 7px; cursor: pointer; color: var(--text); transition: background .15s, color .15s; }
-.seg button.on { background: var(--blue); color: #fff; }
+.seg button.on { background: var(--blue-btn); color: #fff; }
 .seg svg { width: 18px; height: 18px; }
 
 @media (min-width: 861px) {
@@ -421,7 +421,7 @@ dialog { background: var(--card); }
 [data-theme="dark"] {
   color-scheme: dark;
   --text: #e7eaf0; --soft: #aeb6c4; --faint: #8891a1; --line: #2a3443; --line2: #3b475a; --bg: #0f141c; --panel: #161d28; --card: #1a222e;
-  --blue: #3b82f6; --blue-dark: #a5c8ff; --blue-soft: #1c3359;
+  --blue: #0291dc; --blue-btn: #027bbb; --blue-dark: #7cc7f5; --blue-soft: #0b3350;
   --bad: #f97066; --bad-soft: #47201c; --warn: #fdb022; --warn-soft: #45300f; --good: #47cd89; --good-soft: #133a29; --info-soft: #2a3443;
 }
 [data-theme="dark"] .btn.plain { color: var(--text); }

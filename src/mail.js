@@ -11,7 +11,7 @@ export const APP_URL = (process.env.APP_URL ?? "http://localhost:3300").replace(
 export const mailConnected = () => Boolean(process.env.RESEND_API_KEY && process.env.MAIL_FROM);
 
 const wrap = (inner) => `<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;color:#1d2939;font-size:15px;line-height:1.5">${inner}<p style="color:#98a2b3;font-size:12px;margin-top:24px">Sent by URURI because you follow this project.</p></div>`;
-const button = (href, label) => `<p style="margin:20px 0"><a href="${esc(href)}" style="background:#2563eb;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600">${esc(label)}</a></p>`;
+const button = (href, label) => `<p style="margin:20px 0"><a href="${esc(href)}" style="background:#027bbb;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600">${esc(label)}</a></p>`;
 
 // kind: "started", "finished" or "assigned"
 export function taskMail(kind, { ws, project, task, user, to }) {

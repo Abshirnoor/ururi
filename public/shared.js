@@ -104,7 +104,7 @@ const table = (heads, rows) =>
   rows.length
     ? `<table style="width:100%;border-collapse:collapse"><tr>${heads.map((h) => `<th ${TH}>${esc(h)}</th>`).join("")}</tr>${rows.map((r) => `<tr>${r.map((c) => `<td ${TD}>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`
     : `<p style="color:#667085;font-size:14px;margin:4px 0">Nothing to show.</p>`;
-const bar = (pct) => `<span style="white-space:nowrap"><div style="background:#eaecf0;border-radius:4px;height:8px;width:120px;display:inline-block;vertical-align:middle"><div style="background:#2563eb;border-radius:4px;height:8px;width:${Math.max(0, Math.min(100, pct))}%"></div></div> ${pct}%</span>`;
+const bar = (pct) => `<span style="white-space:nowrap"><div style="background:#eaecf0;border-radius:4px;height:8px;width:120px;display:inline-block;vertical-align:middle"><div style="background:#0291dc;border-radius:4px;height:8px;width:${Math.max(0, Math.min(100, pct))}%"></div></div> ${pct}%</span>`;
 
 export function reportHtml(ws, { projectId = "", from = "", to = "" } = {}) {
   const day = ymd();
