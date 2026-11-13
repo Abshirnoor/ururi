@@ -257,7 +257,12 @@ dialog[open] { animation: pop .2s ease both; }
 .auth { animation: rise .4s ease both; }
 .btn, .card, .task, .tpl, .side nav a { transition: background .15s, border-color .15s, box-shadow .15s, transform .15s; }
 .card:hover, .tpl:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(16, 24, 40, .08); }
-.btn:active { transform: scale(.97); }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37, 99, 235, .22); }
+.btn.plain:hover, .btn.danger:hover { box-shadow: 0 3px 10px rgba(16, 24, 40, .1); }
+.btn:active { transform: translateY(0) scale(.97); box-shadow: none; }
+.btn svg { transition: transform .2s; }
+.btn:hover svg { transform: rotate(90deg); }
+.tool:active, .seg button:active, .binbtn:active { transform: scale(.93); }
 .bar i { transition: width .5s ease; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -472,7 +477,10 @@ dialog { background: var(--card); }
 .demo-panel h3 { font-size: 15px; margin: 4px 0 10px; }
 .demo-panel .list + h3 { margin-top: 20px; }
 .demo-panel .list li { font-size: 14px; }
-.demo .blur { filter: blur(5px); opacity: .75; }
+/* In the preview only the first item of each list is sharp; the ones below it are blurred. */
+.demo .col .pcard ~ .pcard, .demo-panel .list li + li { filter: blur(5px); opacity: .75; }
+img.logo { border-radius: 9px; object-fit: cover; }
+.demo-side .logo, .auth .logo { border-radius: 9px; }
 .feats { padding: 72px 0 20px; }
 .feats h2, .cta h2 { font-size: clamp(26px, 3.4vw, 40px); letter-spacing: -.02em; line-height: 1.1; max-width: 700px; }
 .featgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }

@@ -635,11 +635,11 @@ function welcomePage() {
 
 <section class="demo" aria-label="A picture of URURI in use"><div class="demo-side">${LOGO}${["dashboard", "projects", "tasks", "calendar", "reports", "team"].map((k) => `<span class="${k === "projects" ? "on" : ""}">${ICONS[k]}</span>`).join("")}</div>
 <div class="demo-main"><div class="demo-top"><b>Projects</b><span class="ongoing">${ICONS.projects}Ongoing 2</span></div>
-<div class="board">${col("active", [card("Clean Water Initiative", "Repairing wells and bringing clean water to rural villages.", 71, ["Maryan Roble", "Jamal Musa"], 2), card("Education for All", "Getting children into class and training their teachers.", 40, ["Amina Hassan", "Omar Ali"], 2, "blur")])}
-${col("on_hold", [card("Digital Literacy", "Basic computer and internet skills for young people.", 50, ["Jamal Musa", "Sahra Nur"], 1, "blur")])}
-${col("completed", [card("Food Security Programme", "Seeds and farming training to improve harvests.", 100, ["Omar Ali", "Maryan Roble"], 1)])}</div></div>
-<div class="demo-panel"><h3>What needs attention</h3><ul class="list">${line("bad", "Education for All: 2 tasks overdue.")}${line("warn", "Children enrolled is at 34% of its target with 75% of the time gone.", "blur")}${line("good", "Teachers trained reached its target.")}</ul>
-<h3>Results so far</h3><ul class="list">${result("Wells repaired", "9 of 12 wells", 75)}${result("People with clean water", "3,350 of 6,000 people", 56, "blur")}${result("Teachers trained", "40 of 40 teachers", 100, "blur")}</ul></div></section>
+<div class="board">${col("active", [card("Clean Water Initiative", "Repairing wells and bringing clean water to rural villages.", 71, ["Maryan Roble", "Jamal Musa"], 2), card("Education for All", "Getting children into class and training their teachers.", 40, ["Amina Hassan", "Omar Ali"], 2)])}
+${col("on_hold", [card("Digital Literacy", "Basic computer and internet skills for young people.", 50, ["Jamal Musa", "Sahra Nur"], 1), card("Mobile Health Clinics", "Two teams giving basic health care in remote villages.", 20, ["Sahra Nur", "Omar Ali"], 2)])}
+${col("completed", [card("Food Security Programme", "Seeds and farming training to improve harvests.", 100, ["Omar Ali", "Maryan Roble"], 1), card("Women's Skills Training", "Tailoring and business skills for 120 women.", 100, ["Amina Hassan", "Maryan Roble"], 3)])}</div></div>
+<div class="demo-panel"><h3>What needs attention</h3><ul class="list">${line("bad", "Education for All: 2 tasks overdue.")}${line("warn", "Children enrolled is at 34% of its target with 75% of the time gone.")}${line("good", "Teachers trained reached its target.")}</ul>
+<h3>Results so far</h3><ul class="list">${result("Wells repaired", "9 of 12 wells", 75)}${result("People with clean water", "3,350 of 6,000 people", 56)}${result("Teachers trained", "40 of 40 teachers", 100)}</ul></div></section>
 
 <section class="feats" id="features"><h2>Everything a team needs to plan, do and report</h2>
 <div class="featgrid">${FEATURES.map(([icon, title, text]) => `<div class="feat"><span class="ficon">${ICONS[icon]}</span><h3>${title}</h3><p>${text}</p></div>`).join("")}</div></section>
@@ -854,7 +854,7 @@ const ICONS = {
   bin: icon('<path d="M4 7h16M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1zM6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M10 11v6M14 11v6"/>'),
   fold: icon('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>'),
 };
-const LOGO = '<svg class="logo" viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2563eb"/><path d="M9 22v-4M14 22v-9M19 22v-6M24 22V10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>';
+const LOGO = '<img class="logo" src="/logo.png" width="36" height="36" alt="">'; // the URURI logo (public/logo.png)
 const NAV = [["dashboard", "Dashboard"], ["projects", "Projects"], ["tasks", "Tasks"], ["calendar", "Calendar"], ["reports", "Reports"], ["team", "Team"]];
 function render() {
   const [name = "dashboard", arg] = location.hash.replace(/^#\/?/, "").split("/");

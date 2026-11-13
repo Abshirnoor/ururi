@@ -12,7 +12,7 @@ import { mailConnected } from "./mail.js";
 const PORT = Number(process.env.PORT ?? 3300);
 const HOST = process.env.HOST ?? "127.0.0.1";
 const publicDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "public");
-const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png" };
 const SAFE = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY" };
 
 const server = http.createServer(async (req, res) => {
